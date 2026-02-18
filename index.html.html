@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Student Management Dashboard</title>
+<style>
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  margin: 0;
+  padding: 30px;
+  background-color: #636363; /* Gray background */
+  color: #000000; /* Text changed to black */
+  min-height: 100vh;
+}
+
+.container {
+  max-width: 900px;
+  margin: auto;
+  background: #797979; /* Gray container */
+  padding: 30px 40px;
+  border-radius: 20px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+  border: 1px solid #8c8c8c; /* lighter gray border */
+}
+
+h1 {
+  text-align: center;
+  color: #000000; /* dark black instead of aqua */
+  font-weight: 900;
+  font-size: 2.8rem;
+  margin-bottom: 35px;
+  text-shadow: none;
+}
+
+form input,
+form select {
+  padding: 14px 18px;
+  flex: 1 1 180px;
+  border: 2px solid #1a1a1a; /* darker black border */
+  border-radius: 14px;
+  background: #a0a0a0; /* light gray inputs */
+  color: #000000; /* text black */
+  font-size: 16.5px;
+  transition: border-color 0.3s ease, background-color 0.3s ease;
+}
+
+form input::placeholder {
+  color: #555555;
+}
+
+form select option {
+  background: #a0a0a0;
+  color: #000000; /* black text */
+}
+
+form input:focus,
+form select:focus {
+  outline: none;
+  border-color: #000000;
+  background: #8c8c8c; /* darker gray on focus */
+  color: #000000; /* black text on focus */
+}
+
+form input#email {
+  flex: 2 1 280px;
+}
+
+button {
+  padding: 15px 32px;
+  background: #000000; /* black button */
+  color: #bfbfbf;
+  border: none;
+  border-radius: 14px;
+  font-weight: 800;
+  font-size: 17px;
+  cursor: pointer;
+  flex: 0 0 auto;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+button:hover {
+  background: #333333;
+  color: #e0e0e0;
+}
+
+#search {
+  width: 100%;
+  padding: 14px 18px;
+  border-radius: 14px;
+  border: 2px solid #1a1a1a;
+  background: #7a7a7a;
+  color: #000000; /* black text */
+  font-size: 17px;
+  margin-top: 18px;
+  transition: border-color 0.3s ease, background-color 0.3s ease;
+}
+
+#search::placeholder {
+  color: #555555;
+}
+
+#search:focus {
+  border-color: #000000;
+  outline: none;
+  background: #8c8c8c;
+  color: #000000; /* black text */
+}
+
+table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0 16px;
+  margin-top: 28px;
+  color: #000000; /* table text black */
+}
+
+th,
+td {
+  padding: 18px 24px;
+  text-align: left;
+}
+
+th {
+  background: #000000; /* black header */
+  color: #bfbfbf;
+  font-weight: 700;
+  font-size: 1.1rem;
+  border-radius: 16px 16px 0 0;
+  text-shadow: none;
+}
+
+table th:nth-child(3),
+table td:nth-child(3) {
+  width: 280px;
+}
+
+tbody tr {
+  background: #959595;
+  box-shadow: 0 3px 14px rgba(0, 0, 0, 0.3);
+  border-radius: 18px;
+  transition: background-color 0.3s ease;
+  color: #000000; /* text black */
+}
+
+tbody tr:hover {
+  background: #8c8c8c;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.6);
+  color: #000000; /* keep black on hover */
+}
+
+tbody tr td:first-child {
+  border-radius: 18px 0 0 18px;
+}
+
+tbody tr td:last-child {
+  border-radius: 0 18px 18px 0;
+}
+
+.action-btn {
+  margin: 0 7px;
+  padding: 9px 16px;
+  font-size: 15px;
+  border-radius: 16px;
+  border: none;
+  cursor: pointer;
+  font-weight: 700;
+  color: #2b2b2b;
+  background: #000000;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.action-btn:hover {
+  background: #333333;
+  color: #e0e0e0;
+}
+
+.delete {
+  background: #ff4c4c;
+  color: #464242;
+}
+
+.delete:hover {
+  background: #cc0000;
+  color: #fff;
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+  <h1>Student Management Dashboard</h1>
+
+  <form id="studentForm">
+    <input type="hidden" id="studentId">
+    <input type="text" id="registerNumber" placeholder="Register Number" required>
+    <input type="text" id="name" placeholder="Student Name" required>
+    <input type="email" id="email" placeholder="Email" required>
+
+    <select id="course" required>
+      <option value="">Select Course</option>
+      <option value="BCA">BCA</option>
+      <option value="BBA">BBA</option>
+      <option value="BTech">BTech</option>
+      <option value="B COM">B COM</option>
+      <option value="BSC">BSC</option>
+      <option value="BA">BA</option>
+      <option value="MCA">MCA</option>
+      <option value="MBA">MBA</option>
+    </select>
+
+    <button type="submit">Save</button>
+  </form>
+
+  <input type="text" id="search" placeholder="Search students...">
+
+  <table>
+    <thead>
+      <tr>
+        <th>Register Number</th>
+        <th>Name</th>
+        <th>Email</th>
+        <th>Course</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody id="studentTable"></tbody>
+  </table>
+</div>
+
+<script>
+  let students = JSON.parse(localStorage.getItem("students")) || [];
+
+  const form = document.getElementById("studentForm");
+  const table = document.getElementById("studentTable");
+  const searchInput = document.getElementById("search");
+
+  function saveToLocalStorage() {
+    localStorage.setItem("students", JSON.stringify(students));
+  }
+
+  function renderStudents(data = students) {
+    table.innerHTML = "";
+    data.forEach((student, index) => {
+      table.innerHTML += `
+        <tr>
+          <td>${student.registerNumber}</td>
+          <td>${student.name}</td>
+          <td>${student.email}</td>
+          <td>${student.course}</td>
+          <td>
+            <button class="action-btn" onclick="editStudent(${index})" style="background:#222222; color:#fff;">Edit</button>
+            <button class="action-btn delete" onclick="deleteStudent(${index})">Delete</button>
+          </td>
+        </tr>
+      `;
+    });
+  }
+
+  form.addEventListener("submit", function(e) {
+    e.preventDefault();
+
+    const id = document.getElementById("studentId").value;
+    const registerNumber = document.getElementById("registerNumber").value.trim();
+    const name = document.getElementById("name").value.trim();
+    const email = document.getElementById("email").value.trim();
+    const course = document.getElementById("course").value;
+
+    if (id === "") {
+      students.push({ registerNumber, name, email, course });
+    } else {
+      students[id] = { registerNumber, name, email, course };
+    }
+
+    saveToLocalStorage();
+    renderStudents();
+    form.reset();
+    document.getElementById("studentId").value = "";
+  });
+
+  function editStudent(index) {
+    document.getElementById("studentId").value = index;
+    document.getElementById("registerNumber").value = students[index].registerNumber;
+    document.getElementById("name").value = students[index].name;
+    document.getElementById("email").value = students[index].email;
+    document.getElementById("course").value = students[index].course;
+  }
+
+  function deleteStudent(index) {
+    students.splice(index, 1);
+    saveToLocalStorage();
+    renderStudents();
+  }
+
+  searchInput.addEventListener("input", function() {
+    const value = this.value.toLowerCase();
+    const filtered = students.filter(s =>
+      s.registerNumber.toLowerCase().includes(value) ||
+      s.name.toLowerCase().includes(value) ||
+      s.email.toLowerCase().includes(value) ||
+      s.course.toLowerCase().includes(value)
+    );
+    renderStudents(filtered);
+  });
+
+  renderStudents();
+</script>
+
+</body>
+</html>
